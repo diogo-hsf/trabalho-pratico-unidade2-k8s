@@ -34,16 +34,12 @@ spec:
             limits:
               cpu: "500m"
               memory: "256Mi"
-          # readinessProbe: retira o pod dos endpoints do service se não estiver pronto
-          # (o professor distingue readiness de liveness - slides segurança e network)
           readinessProbe:
             httpGet:
               path: /health
               port: 5000
             initialDelaySeconds: 10
             periodSeconds: 5
-          # livenessProbe: reinicia o pod se ele travar
-          # usando endpoint diferente do readiness conforme recomendado pelo professor
           livenessProbe:
             httpGet:
               path: /health
